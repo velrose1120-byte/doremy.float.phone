@@ -1,5 +1,5 @@
-// v24：清缓存（状态栏心情值字段、桌宠互动留痕与系统条目折叠、角色桌宠工具、删摸头/谴责）。
-const CACHE_VERSION = "ai-phone-pwa-v27";
+// v28：更新窄屏与软键盘布局适配，清空静态缓存。
+const CACHE_VERSION = "ai-phone-pwa-v28";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
