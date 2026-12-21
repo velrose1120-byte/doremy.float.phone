@@ -1,17 +1,1 @@
-name: Gen Key
-    on: workflow_dispatch
-    jobs:
-    gen:
-    runs-on: ubuntu-latest
-    steps:
-    - name: Generate
-      run: |
-        keytool -genkeypair -v -keystore float.jks -alias float_key -keyalg RSA -keysize 2048 -validity 10000 -storepass "Velrose1120@Float" -keypass "Velrose1120@Float" -dname "CN=Velrose, OU=Float, O=Home, L=Hangzhou, ST=Zhejiang, C=CN"
-        base64 -w 0 float.jks > b64.txt
-        - name: Upload
-        uses: actions/upload-artifact@v4
-        with:
-        name: my-release-key
-        path: |
-        float.jks
-        b64.txt
+{"name":"Gen Key","on":{"workflow_dispatch":{}},"jobs":{"gen":{"runs-on":"ubuntu-latest","steps":[{"name":"Generate","run":"mkdir -p out && keytool -genkeypair -v -keystore out/float.jks -alias float_key -keyalg RSA -keysize 2048 -validity 10000 -storepass 'Velrose1120@Float' -keypass 'Velrose1120@Float' -dname 'CN=Velrose, OU=Float, O=Home, L=Hangzhou, ST=Zhejiang, C=CN' && base64 -w 0 out/float.jks > out/b64.txt"},{"name":"Upload","uses":"actions/upload-artifact@v4","with":{"name":"my-release-key","path":"out"}}]}}}
