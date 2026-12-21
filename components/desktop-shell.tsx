@@ -1210,8 +1210,7 @@ function useAndroidCaretKeyboardLift() {
 
     const handleFocusOut = () => {
       focusedElement = null;
-      // 失焦统一走 requestUpdate()：由 update() 依据当前状态清掉 lift（移除 --mobile-keyboard-lift）。
-      // 抬升已改用 margin-top（真实布局位移）实现，hit-test 始终与视觉同步，不再需要同步 applyLift(0)。
+      applyLift(0);
       requestUpdate();
     };
 
